@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Memory cost of Pauli propagation versus matrix product simulation of noisy kicked-Ising dynamics"
+type: software
+authors:
+  - family-names: Chenchupradeep
+    given-names: Degala
+version: 0.1.0
+date-released: 2026-12-15
+license: MIT
+repository-code: "https://github.com/pradeepdegalaroyal/pauli-vs-mps-noisy-kicked-ising-simulability"
+keywords:
+  - tensor networks
+  - Pauli propagation
+  - noisy quantum circuits
+  - classical simulation
+  - kicked Ising model

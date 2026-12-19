@@ -1,0 +1,43 @@
+{
+  "title": "Equal-memory simulator comparison pipeline",
+  "direction": "TB",
+  "layers": [
+    {"name": "Inputs", "nodes": [
+      {"id": "a", "label": "Study plan: grids and seeds", "kind": "document"},
+      {"id": "b", "label": "Circuit angles and noise rate", "kind": "parallelogram"}
+    ]},
+    {"name": "Core", "nodes": [
+      {"id": "c", "label": "Resumable chunk runner", "kind": "rounded"},
+      {"id": "p", "label": "Pauli transfer matrix builder", "kind": "rounded"}
+    ]},
+    {"name": "Simulators", "nodes": [
+      {"id": "d", "label": "Dense exact reference and ZNE", "kind": "rectangle"},
+      {"id": "e", "label": "Pauli Top-K propagation", "kind": "rectangle"},
+      {"id": "f", "label": "Matrix product MPO and MPDO", "kind": "rectangle"}
+    ]},
+    {"name": "Stores", "nodes": [
+      {"id": "g1", "label": "Reference files (JSON)", "kind": "cylinder"},
+      {"id": "g2", "label": "Run chunks (JSON)", "kind": "cylinder"}
+    ]},
+    {"name": "Outputs", "nodes": [
+      {"id": "h", "label": "Memory-to-target tables", "kind": "document"},
+      {"id": "i", "label": "Figures and headline numbers", "kind": "document"}
+    ]}
+  ],
+  "edges": [
+    {"from": "a", "to": "c", "label": "plan"},
+    {"from": "b", "to": "p", "label": "angles"},
+    {"from": "b", "to": "d", "label": "circuit"},
+    {"from": "c", "to": "e", "label": "jobs"},
+    {"from": "c", "to": "f", "label": "jobs"},
+    {"from": "p", "to": "e", "label": "maps"},
+    {"from": "p", "to": "f", "label": "maps"},
+    {"from": "d", "to": "g1", "label": "reference"},
+    {"from": "e", "to": "g2", "label": "runs"},
+    {"from": "f", "to": "g2", "label": "runs"},
+    {"from": "g1", "to": "h", "label": "reference"},
+    {"from": "g2", "to": "h", "label": "runs"},
+    {"from": "g2", "to": "i", "label": "runs"},
+    {"from": "h", "to": "i", "label": "tables"}
+  ]
+}
